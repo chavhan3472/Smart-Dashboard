@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Browser Dashboard</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+        text-transform: capitalize;
+    }
+    
+    body {
+        background: #f2f2f2;
+        padding: 20px;
+    }
+    
+    .title {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    
+    .container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .card {
+        background: white;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header {
+        padding: 10px;
+        color: white;
+        font-weight: bold;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    .center {
+        text-align: center;
+    }
+    
+    input {
+        padding: 6px;
+        width: 60%;
+        margin: 8px 0;
+    }
+    
+    .welcome {
+        margin: 10px 0;
+        font-weight: bold;
+    }
+    
+    .btn {
+        padding: 7px 14px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+        color: white;
+    }
+    
+    .blue {
+        background: #2e6fd3;
+    }
+    
+    .red {
+        background: #e74c3c;
+    }
+    
+    .green {
+        background: #2ecc71;
+    }
+    
+    .gray {
+        background: #bdc3c7;
+        color: black;
+    }
+    
+    .dark {
+        background: #5d6d7e;
+    }
+    
+    .online {
+        color: green;
+        font-weight: bold;
+    }
+    
+    .footer {
+        margin-top: 30px;
+        padding-top: 15px;
+        border-top: 1px solid #ccc;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+</style>
+
+<body>
+
+    <h1 class="title">Smart Browser Dashboard</h1>
+
+    <div class="container">
+
+        <!-- User Section -->
+        <div class="card user">
+            <div class="card-header blue">User Section</div>
+            <div class="card-body">
+                <label>Enter your Name:</label>
+                <input type="text" placeholder="Your Name">
+                <button class="btn blue" onclick="showname()">Submit</button>
+
+                <p class="welcome">Welcome,</p>
+                <button class="btn red" onclick="Exit()">Exit</button>
+            </div>
+        </div>
+
+        <!-- Digital Clock -->
+        <div class="card clock">
+            <div class="card-header dark">Digital Clock</div>
+            <div class="card-body center">
+                <h2>Current Time: <span class="digiclok">10:45:32 AM</span></h2>
+            </div>
+        </div>
+
+        <!-- Browser Info -->
+        <div class="card">
+            <div class="card-header dark">Browser Info</div>
+            <div class="card-body">
+                <p><b class="browinfo">Browser:</b></p>
+                <p><b class="Platform">Platform:</b> Windows OS</p>
+                <p><b class="Status">Status:</b> <span class="online"></span></p>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="card">
+            <div class="card-header blue">Navigation Controls</div>
+            <div class="card-body center">
+                <button class="btn gray" onclick="back()">⬅ Back</button>
+                <button class="btn gray" onclick="forw()">➡ Forward</button>
+                <button class="btn blue" onclick="reload()">🔄 Reload Page</button>
+            </div>
+        </div>
+
+        <!-- Location Info -->
+        <div class="card">
+            <div class="card-header blue">Location Info</div>
+            <div class="card-body">
+                <p><b>Latitude:</b> 28.6139</p>
+                <p><b>Longitude:</b> 77.2090</p>
+            </div>
+        </div>
+
+        <!-- Session Info -->
+        <div class="card">
+            <div class="card-header green">Session Info</div>
+            <div class="card-body">
+                <p><b>Session Count:</b> 3</p>
+                <button class="btn green">Clear Storage</button>
+                <button class="btn red">Logout</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>URL: <a href="#">https://www.example.com</a></p>
+        <div>
+            <button class="btn gray">Go Back</button>
+            <button class="btn gray">Go Forward</button>
+        </div>
+    </div>
+    <script>
+        let inp = document.querySelector("input")
+        let p = document.querySelector(".welcome")
+
+        function showname() {
+            p.innerText = "Welcome, " + inp.value + "!"
+            inp.value = ""
+
+        }
+        let digi = document.querySelector(".digiclok")
+        console.log(digi)
+        setInterval(() => {
+            digi.innerText = new Date()
+
+        }, 60);
+        //digi = new Date()
+        // digi.innerText = new Date()
+        //let btngray = document.querySelector(".btn gray")
+        //console.log(btngray)
+        function back() {
+            window.alert("Suceefully Back")
+        }
+
+        function forw() {
+            window.alert("Suceefully Forward")
+        }
+
+        function reload() {
+            window.alert("Suceefully Refresh")
+
+        }
+
+        function Exit() {
+            if (window.confirm("Are You Sure To Exit")) {
+                window.close()
+
+            }
+
+        }
+        let browinfo = document.querySelector(".browinfo")
+            //console.log(browinfo)
+        browinfo.innerHTML = navigator.userAgent
+        let Platform = document.querySelector(".Platform")
+            //console.log(Platform)
+        Platform.innerHTML = "Platform", navigator.platform
+        let Status = document.querySelector(".Status")
+            ///console.log(Status)
+        Status.innerText = "Online Status:", navigator.onLine
+        let online = document.querySelector(".online")
+        online.innerText = JSON.stringify(Status)
+        if (online.innerText = "true") {
+            online.style.color = "green"
+        } else {
+            online.style.color = "black"
+
+        }
+        console.log(online)
+    </script>
+</body>
+
+</html>
